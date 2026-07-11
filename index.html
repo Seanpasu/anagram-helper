@@ -376,7 +376,7 @@ function update(){
 		const underline = item.space && whitespace.validate
 			? "whitespace " : "";
 		if (item.ignored) {
-			bottomHTML += `<span class="ignored">${escapeHTML(item.char)}</span>`;
+			bottomHTML += `<span class="ignored">${escapeHTML(render.format(item.char,whitespace.validate))}</span>`;
 		} else if (item.ok) {
 			const cls = solved ? underline + "green" : underline + "";
 			bottomHTML += `<span class="${cls}">${escapeHTML(render.format(item.char,whitespace.validate))}</span>`;
